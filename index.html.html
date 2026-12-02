@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hikvision Tracking Link Generator</title>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #f4f6f8;
+  --surface: #fff;
+  --ink: #182539;
+  --muted: #516074;
+  --line: #e0e6ed;
+  --accent: #365c9f;
+  --accent-hover: #294b88;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px 24px;
+  max-width: 1220px;
+  margin: auto;
+  padding: 26px 28px 48px;
+}
+header {
+  grid-column: 1 / -1;
+  background: linear-gradient(105deg, #fff 10%, #e8eef6);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+h1 { margin: 0; font-size: clamp(26px, 4vw, 32px); font-weight: 650; line-height: 1.2; }
+p { margin: 7px 0 0; color: var(--muted); }
+.card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px 20px;
+}
+form .card + .card { margin-top: 16px; }
+h2 {
+  margin: -18px -20px 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  background: #f8fafc;
+  font-size: 18px;
+  font-weight: 650;
+}
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.wide { grid-column: 1 / -1; }
+label { display: block; font-size: 16px; font-weight: 650; }
+h2 label { font-size: inherit; }
+small { color: var(--muted); font-size: 14px; font-weight: 400; }
+label small { display: block; margin-top: 2px; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 11px;
+  border: 1px solid #b8c4d3;
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: inherit;
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+  min-height: 40px;
+}
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+input::placeholder, textarea::placeholder { color: #57677b; opacity: 1; }
+textarea {
+  resize: vertical;
+  min-height: 180px;
+  overflow-wrap: anywhere;
+  background: #f8fafc;
+  font: 14px/1.6 Consolas, monospace;
+}
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+button {
+  padding: 8px 17px;
+  border: 1px solid #bac7d6;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #edf2f8; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+button:disabled { opacity: .52; cursor: default; }
+:focus-visible { outline: 3px solid #5885ce; outline-offset: 2px; }
+#notice { color: #744223; margin-top: 12px; }
+#notice:empty { display: none; }
+@media (min-width: 901px) { .output { position: sticky; top: 20px; } }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); max-width: 720px; padding: 20px 16px 35px; }
+  textarea { min-height: 120px; }
+}
+@media (max-width: 500px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  header { padding: 18px; }
+}
+</style>
+<main>
+<header><h1>Hikvision Tracking Link Generator</h1><p>Generate tracking links for Hikvision's international websites only.</p></header>
+<form id="builder" novalidate>
+<section class="card"><h2>Landing Page and Channel</h2><div class="grid">
+<label class="wide">Landing Page URL <small>Required</small><input id="landing" type="url" placeholder="eg. https://www.hikvision.com/en/core-technologies/" required></label>
+<label class="wide">Marketing Scenario <small>Presets fill in the source and medium where available. Both are editable.</small><select id="scenario">
+<option value="">Custom</option><option value="google|search">Google Search Ads</option><option value="google|demand_gen">Google Demand Gen</option><option value="google|display">Google Display Ads</option><option value="paid_social|facebook">Facebook Ads</option><option value="paid_social|instagram">Instagram Ads</option><option value="paid_social|linkedin">LinkedIn Ads</option><option value="paid_social|tiktok">TikTok Ads</option><option value="email|newsletter">Email Marketing</option><option value="exhibition|">Offline Exhibition</option><option value="print|">Printed Materials</option><option value="partner|">Partner Promotion</option><option value="paid_media|">Industry Media Promotion</option>
+</select></label>
+<label>Source <small>utm_source · Required</small><input id="source" placeholder="google" required></label>
+<label>Medium <small>utm_medium / at_medium · Required</small><input id="medium" placeholder="demand_gen" required></label>
+<label class="wide">Campaign <small>utm_campaign / at_campaign · Required</small><input id="campaign" placeholder="eg. guanlan_campaign" required></label>
+</div></section>
+<section class="card"><h2>Ad and Creative Details</h2><div class="grid">
+<label>Ad Date <small>at_creation · Required</small><input id="creation" inputmode="numeric" maxlength="8" placeholder="YYYYMMDD, eg. 20261203" required></label>
+<label>Creative Format <small>at_format · Optional</small><input id="format" placeholder="eg. video, poster, gif"></label>
+<label>Creative Category <small>at_variant · Optional</small><input id="variant" placeholder="eg. episode_1"></label>
+<label>Content Identifier <small>utm_content · Optional</small><input id="content" placeholder="eg. villa_scenario"></label>
+</div><p><small>Use lowercase letters, digits, and underscores for tracking values. The four Google Ads ValueTrack placeholders are added automatically.</small></p></section>
+<div class="actions"><button class="primary" type="submit">Generate Link</button><button type="button" id="example">Load Example</button></div>
+</form>
+<section class="card output"><h2><label for="result">Generated Link</label></h2><textarea id="result" readonly spellcheck="false" placeholder="Your tracking link will appear here"></textarea><p id="notice" role="status"></p><div class="actions"><button id="copy" disabled>Copy Link</button><span id="copied" role="status"></span></div></section>
+</main>
+<script>
+const macros = {utm_cid:'{campaignid}',utm_agid:'{adgroupid}',utm_kw:'{keyword}',utm_mt:'{matchtype}'};
+const names = {source:'Source',medium:'Medium',campaign:'Campaign',format:'Creative Format',variant:'Creative Category',content:'Content Identifier'};
+
+function buildLink(fields) {
+  const raw = fields.landing.trim();
+  let url;
+  try { url = new URL(raw); } catch { throw new Error('Enter a complete landing page URL.'); }
+  if (!/^https?:\/\//i.test(raw) || !['https:', 'http:'].includes(url.protocol) ||
+      url.hostname !== 'www.hikvision.com' || url.username || url.password || url.port) {
+    throw new Error('Enter an HTTP or HTTPS URL on www.hikvision.com.');
+  }
+  for (const [key,label] of Object.entries(names)) {
+    const value = fields[key];
+    if ((['source','medium','campaign'].includes(key) || value) && !/^[a-z0-9_]+$/.test(value)) {
+      throw new Error(label + ' must use only lowercase letters, digits, and underscores.');
+    }
+  }
+  const date = fields.creation;
+  const parsed = new Date(date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6,8)+'T00:00:00Z');
+  if (!/^[0-9]{8}$/.test(date) || date.startsWith('0000') || !Number.isFinite(+parsed) ||
+      parsed.toISOString().slice(0,10).replaceAll('-','') !== date) {
+    throw new Error('Enter a valid date in YYYYMMDD format, such as 20261203.');
+  }
+  const tracking = {
+    utm_source:fields.source, utm_medium:fields.medium, utm_campaign:fields.campaign,
+    utm_content:fields.content,
+    at_campaign:fields.campaign, at_medium:fields.medium,
+    at_format:fields.format, at_creation:date, at_variant:fields.variant, ...macros
+  };
+  const replaced = new Set();
+  const preserved = url.search.slice(1).split('&').filter(part => {
+    if (!part) return false;
+    const key = new URLSearchParams(part).keys().next().value;
+    if (!Object.hasOwn(tracking,key)) return true;
+    replaced.add(key);
+    return false;
+  });
+  for (const [key,value] of Object.entries(tracking)) {
+    if (value || key.startsWith('at_')) preserved.push(key + '=' + value);
+  }
+  const hashIndex = url.href.indexOf('#');
+  const fragment = hashIndex === -1 ? '' : url.href.slice(hashIndex);
+  return {link:url.origin+url.pathname+'?'+preserved.join('&')+fragment,replaced:[...replaced]};
+}
+
+const byId = id => document.getElementById(id);
+const form = byId('builder');
+const result = byId('result');
+const notice = byId('notice');
+const copy = byId('copy');
+const copied = byId('copied');
+const inputs = ['landing',...Object.keys(names),'creation'];
+function clearResult() {
+  result.value = notice.textContent = copied.textContent = '';
+  copy.disabled = true;
+}
+function generate() {
+  clearResult();
+  try {
+    const fields = Object.fromEntries(inputs.map(key => [key, byId(key).value]));
+    const output = buildLink(fields);
+    result.value = output.link;
+    copy.disabled = false;
+    if (output.replaced.length) notice.textContent = 'Updated tracking parameters in the original URL: ' + output.replaced.join(', ');
+  } catch (error) { notice.textContent = error.message; }
+}
+form.addEventListener('input',clearResult);
+form.addEventListener('submit',event => { event.preventDefault(); generate(); });
+const mediumHints = {
+  'exhibition|':'eg. event name',
+  'partner|':'eg. partner name',
+  'paid_media|':'eg. media name',
+  'print|':'eg. brochure, leaflet'
+};
+function updateMediumHint(scenario) {
+  byId('medium').placeholder = mediumHints[scenario] || 'demand_gen';
+}
+byId('scenario').addEventListener('change',event => {
+  const scenario = event.target.value;
+  updateMediumHint(scenario);
+  if (scenario) [byId('source').value,byId('medium').value] = scenario.split('|');
+  clearResult();
+});
+byId('example').addEventListener('click',() => {
+  form.reset();
+  byId('scenario').value = 'google|demand_gen';
+  updateMediumHint(byId('scenario').value);
+  const example = {landing:'https://www.hikvision.com/en/support',source:'google',medium:'demand_gen',campaign:'test_campaign',creation:'20261203',format:'video',variant:'fire'};
+  for (const [key,value] of Object.entries(example)) byId(key).value = value;
+  generate();
+});
+copy.addEventListener('click',async () => {
+  try {
+    await navigator.clipboard.writeText(result.value);
+    copied.textContent = 'Copied';
+  } catch {
+    result.focus();
+    result.select();
+    copied.textContent = document.execCommand('copy') ? 'Copied' : 'Link selected. Press Ctrl+C to copy.';
+  }
+});
+</script>
+</html>
