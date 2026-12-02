@@ -37,7 +37,7 @@ header {
   border-radius: 10px;
   padding: 22px 24px;
 }
-h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); font-weight: 650; line-height: 1.2; }
+h1 { margin: 0; font-size: clamp(26px, 4vw, 32px); font-weight: 650; line-height: 1.2; }
 p { margin: 7px 0 0; color: var(--muted); }
 .card {
   min-width: 0;
@@ -53,13 +53,13 @@ h2 {
   border-bottom: 1px solid var(--line);
   border-radius: 10px 10px 0 0;
   background: #f8fafc;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
 }
-h2 label { font-size: inherit; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
 .wide { grid-column: 1 / -1; }
-label { display: block; font-size: 14px; font-weight: 650; }
+label { display: block; font-size: 16px; font-weight: 650; }
+h2 label { font-size: inherit; }
 small { color: var(--muted); font-size: 14px; font-weight: 400; }
 label small { display: block; margin-top: 2px; }
 input, select, textarea {
@@ -71,7 +71,8 @@ input, select, textarea {
   border-radius: 6px;
   background-color: var(--surface);
   color: inherit;
-  font: 16px/1.4 "Segoe UI", system-ui, sans-serif;
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+  min-height: 40px;
 }
 select {
   appearance: none;
@@ -127,13 +128,13 @@ button:disabled { opacity: .52; cursor: default; }
 </select></label>
 <label>Source <small>utm_source · Required</small><input id="source" placeholder="google" required></label>
 <label>Medium <small>utm_medium / at_medium · Required</small><input id="medium" placeholder="demand_gen" required></label>
-<label class="wide">Campaign <small>utm_campaign / at_campaign · Required</small><input id="campaign" placeholder="guanlan_campaign" required></label>
+<label class="wide">Campaign <small>utm_campaign / at_campaign · Required</small><input id="campaign" placeholder="eg. guanlan_campaign" required></label>
 </div></section>
 <section class="card"><h2>Ad and Creative Details</h2><div class="grid">
 <label>Ad Date <small>at_creation · Required</small><input id="creation" inputmode="numeric" maxlength="8" placeholder="YYYYMMDD, eg. 20261203" required></label>
 <label>Creative Format <small>at_format · Optional</small><input id="format" placeholder="eg. video, poster, gif"></label>
-<label>Creative Category <small>at_variant · Optional</small><input id="variant" placeholder="episode_1"></label>
-<label>Content Identifier <small>utm_content · Optional</small><input id="content" placeholder="villa_scenario"></label>
+<label>Creative Category <small>at_variant · Optional</small><input id="variant" placeholder="eg. episode_1"></label>
+<label>Content Identifier <small>utm_content · Optional</small><input id="content" placeholder="eg. villa_scenario"></label>
 </div><p><small>Use lowercase letters, digits, and underscores for tracking values. The four Google Ads ValueTrack placeholders are added automatically.</small></p></section>
 <div class="actions"><button class="primary" type="submit">Generate Link</button><button type="button" id="example">Load Example</button></div>
 </form>
